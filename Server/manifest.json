@@ -1,0 +1,28 @@
+{
+  "latestVersion": "1.0.0",
+  "versionCode": 1,
+  "forceUpdate": false,
+  "releaseNotes": "首个版本",
+  "files": [
+    {
+      "key": "aim_config",
+      "name": "辅助瞄准参数",
+      "url": "files/aim_config.json",
+      "size": 0,
+      "md5": "",
+      "version": 1,
+      "type": "config",
+      "saveAs": "config/aim_config.json"
+    },
+    {
+      "key": "bgm_01",
+      "name": "背景音乐1",
+      "url": "files/bgm_01.mp3",
+      "size": 0,
+      "md5": "",
+      "version": 1,
+      "type": "audio",
+      "saveAs": "audio/bgm_01.mp3"
+    }
+  ]
+}

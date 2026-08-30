@@ -1,0 +1,64 @@
+# ============================================================
+# 云端自动打包 Android APK —— 本地无需安装 Unity
+# 触发方式：1) push 到 main 分支  2) Actions 页面手动 Run workflow
+# 产物：编译完成后在该次运行的 Artifacts 里下载 game.apk
+# ============================================================
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:    # 允许在 GitHub 网页手动点“运行”
+
+# 同一时间只保留最新一次打包，取消旧的，省额度
+concurrency:
+  group: android-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build for Android
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      # 缓存 Unity 的 Library 目录，第二次起编译快很多
+      - name: 缓存 Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-2022.3.53f1-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-Android-2022.3.53f1-
+
+      - name: 编译 Unity 工程（输出 APK）
+        uses: game-ci/unity-builder@v4
+        env:
+          # 个人版：在仓库 Settings→Secrets 配置 UNITY_LICENSE
+          # 专业/加强版：配置 UNITY_EMAIL / UNITY_PASSWORD / UNITY_SERIAL
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          unityVersion: 2022.3.53f1
+          targetPlatform: Android
+          androidExportType: androidPackage   # 直接产出 .apk（要上架谷歌改成 androidAppBundle）
+          androidKeystoreName: ''
+          androidKeystoreBase64: ''
+          androidKeystorePass: ''
+          androidKeyaliasName: ''
+          androidKeyaliasPass: ''
+          # 测试包用 Unity 默认 debug 签名；正式发布再换成自己的 keystore
+
+      - name: 上传 APK 到 Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-APK
+          path: build/Android/*.apk
+          if-no-files-found: error
+          retention-days: 30
