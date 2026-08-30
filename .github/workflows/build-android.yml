@@ -37,10 +37,14 @@ jobs:
 
       - name: 读取许可证文件到环境变量
         run: |
-          echo "UNITY_LICENSE<<EOF" >> $GITHUB_ENV
-          cat .github/license/Unity_lic.ulf >> $GITHUB_ENV
-          echo "EOF" >> $GITHUB_ENV
+          {
+            echo "UNITY_LICENSE<<EOF"
+            cat .github/license/Unity_lic.ulf
+            echo ""
+            echo "EOF"
+          } >> $GITHUB_ENV
           echo "许可证读取完成，字节数: $(wc -c < .github/license/Unity_lic.ulf)"
+          echo "UNITY_LICENSE变量长度: ${#UNITY_LICENSE}"
 
       - name: 编译 Unity 工程（输出 APK）
         uses: game-ci/unity-builder@v4
