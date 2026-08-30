@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><root><TimeStamp Value="ujfil5x2m3S/Rg=="/>
+    <License id="Terms">
+        <MachineBindings>
+            <Binding Key="1" Value="00355-62459-21740-AAOEM"/>
+            <Binding Key="2" Value="MAED2120031703229822"/>
+            <Binding Key="4" Value="NkNSNTMzMzQ2Wg=="/>
+            <Binding Key="5" Value="ec:b1:d7:45:d9:25"/>
+        </MachineBindings>
+        <MachineID Value="HSkEQH+ueh9vxNzsp8Qdsdg2C18="/>
+        <SerialHash Value="2b4fe2b274b2ac2f799bd53b3f2d1b1a58cff485"/>
+        <Features>
+            <Feature Value="33"/>
+            <Feature Value="44"/>
+            <Feature Value="12"/>
+            <Feature Value="24"/>
+            <Feature Value="36"/>
+            <Feature Value="17"/>
+            <Feature Value="19"/>
+            <Feature Value="1"/>
+            <Feature Value="243"/>
+            <Feature Value="2"/>
+            <Feature Value="3"/>
+            <Feature Value="245"/>
+            <Feature Value="62"/>
+            <Feature Value="60"/>
+        </Features>
+        <DeveloperData Value="AQAAAEY0LTZYNFktREpRRC1CTkpILUQ5NFctUkhBQg=="/>
+        <SerialMasked Value="F4-6X4Y-DJQD-BNJH-D94W-XXXX"/>
+        <StartDate Value="2026-08-30T00:00:00"/>
+        <StopDate Value="2026-09-02T12:06:58"/>
+        <UpdateDate Value="2026-08-31T11:06:58"/>
+        <InitialActivationDate Value="2026-08-30T10:42:28"/>
+        <LicenseVersion Value="6.x"/>
+        <ClientProvidedVersion Value="2017.2.0"/>
+        <AlwaysOnline Value="true"/>
+        <Entitlements>
+            <Entitlement Ns="unity_editor" Tag="UnityPersonal" Type="EDITOR" ValidTo="9999-12-31T00:00:00"/>
+            <Entitlement Ns="unity_editor" Tag="DarkSkin" Type="EDITOR_FEATURE" ValidTo="9999-12-31T00:00:00"/>
+        </Entitlements>
+    </License><Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments"/><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/><Reference URI="#Terms"><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/><DigestValue>uoFuPvQoPCMJPtMGDdkWT5/O4H4=</DigestValue></Reference></SignedInfo><SignatureValue>UJIxSZDiaVBkYZ4A4UtL6g3ABOWfzyV3/GDLhEwThrADGWuoM71Lk4B6L2F1I9kLg+KVzO6nyNjr
+lpXKDIUgDUHel9H1VhBBwdkp16YkzjTY9LMNwChBsmQoFHQqPSTH03jsxf9H8SwZFVxCbWqwS9vt
+qifDQxS6E287NO/svSHPZDC76SbAPzxHIlWpfI2HO7dwEjFzRWzX/ZWGJQVFlBnKFF/ghMoB5vSE
+nKl0s/q2eloMIbyBDcPSVlld1N1pZesiMxIoktmJaXnvDijuALPvwdSpapHI6YNM5ZYQIwrhuSgT
+HOYI7q/Ug/mPIsZsgl+D0rQQsxsaHS+cjGuN4g==</SignatureValue></Signature></root>
